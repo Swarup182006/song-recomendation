@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mood Music Recommender</title>
+
+  <!-- ✅ CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>🎧 Mood Music Recommender</h1>
+        <p class="subtext">Pick a mood, search an artist/song, and play instantly.</p>
+      </div>
+      <div class="badge">YouTube Stream</div>
+    </header>
+
+    <section class="controls">
+      <div class="control">
+        <label for="mood">Mood</label>
+        <select id="mood">
+          <option value="happy">Happy 😄</option>
+          <option value="sad">Sad 😔</option>
+          <option value="chill">Chill 🌙</option>
+          <option value="gym">Gym 💪</option>
+          <option value="focus">Focus 🎯</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="searchBox">Search (optional)</label>
+        <input id="searchBox" type="text" placeholder="Type song or artist name..." />
+      </div>
+
+      <button class="btn" id="recommendBtn">Recommend</button>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2 class="card-title">🎶 Recommendations</h2>
+        <div id="songsList" class="songsList">
+          <div class="hint">
+            Select mood → click <b>Recommend</b> → hit <b>Play</b>.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">▶️ Now Playing</h2>
+
+        <div class="nowPlaying">
+          <div class="nowTitle" id="nowTitle">Nothing playing yet</div>
+          <div class="nowArtist" id="nowArtist">Pick a song to start</div>
+        </div>
+
+        <div class="player">
+          <iframe
+            id="ytPlayer"
+            src=""
+            title="YouTube player"
+            frameborder="0"
+            allow="autoplay; encrypted-media; fullscreen"
+            allowfullscreen
+          ></iframe>
+    <footer class="footer">
+      <span>Made with Flask + CSV dataset</span>
+      <span class="dot">•</span>
+      <span id="statusText">Ready</span>
+    </footer>
+  </div>
+  <!-- ✅ JS -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+  <!-- ✅ Button click binding (extra safe) -->
+  <script>
+    document.getElementById("recommendBtn").addEventListener("click", getSongs);
+  </script>
+</body>
+</html>
